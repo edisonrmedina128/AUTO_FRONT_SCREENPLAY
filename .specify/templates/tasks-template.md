@@ -8,7 +8,8 @@ description: "Task list template for feature implementation"
 **Input**: Design documents from `/specs/[###-feature-name]/`
 **Prerequisites**: plan.md (required), spec.md (required for user stories), research.md, data-model.md, contracts/
 
-**Tests**: The examples below include test tasks. Tests are OPTIONAL - only include them if explicitly requested in the feature specification.
+**Tests**: In this repository, automation scenarios are the product. Define the
+required Gherkin, Screenplay, and verification tasks for every user story.
 
 **Organization**: Tasks are grouped by user story to enable independent implementation and testing of each story.
 
@@ -20,10 +21,12 @@ description: "Task list template for feature implementation"
 
 ## Path Conventions
 
-- **Single project**: `src/`, `tests/` at repository root
-- **Web app**: `backend/src/`, `frontend/src/`
-- **Mobile**: `api/src/`, `ios/src/` or `android/src/`
-- Paths shown below assume single project - adjust based on plan.md structure
+- **Automation project**: `src/test/java/` and `src/test/resources/` at
+  repository root
+- Java packages typically include `tasks/`, `interactions/`, `questions/`,
+  `stepdefinitions/`, `userinterfaces/`, and related support code
+- Feature files typically live under `src/test/resources/features/`
+- Paths shown below assume a Gradle + Serenity + Cucumber + Screenplay layout
 
 <!-- 
   ============================================================================
@@ -48,9 +51,11 @@ description: "Task list template for feature implementation"
 
 **Purpose**: Project initialization and basic structure
 
-- [ ] T001 Create project structure per implementation plan
-- [ ] T002 Initialize [language] project with [framework] dependencies
-- [ ] T003 [P] Configure linting and formatting tools
+- [ ] T001 Create or confirm the Gradle + Serenity + Cucumber project structure
+- [ ] T002 Configure environment-aware execution inputs in `serenity.conf`,
+      `serenity.properties`, or Gradle properties
+- [ ] T003 [P] Establish package locations for `tasks`, `interactions`,
+      `questions`, `stepdefinitions`, and `userinterfaces`
 
 ---
 
@@ -62,12 +67,13 @@ description: "Task list template for feature implementation"
 
 Examples of foundational tasks (adjust based on your project):
 
-- [ ] T004 Setup database schema and migrations framework
-- [ ] T005 [P] Implement authentication/authorization framework
-- [ ] T006 [P] Setup API routing and middleware structure
-- [ ] T007 Create base models/entities that all stories depend on
-- [ ] T008 Configure error handling and logging infrastructure
-- [ ] T009 Setup environment configuration management
+- [ ] T004 Define the actor ability setup and shared hooks for browser sessions
+- [ ] T005 [P] Identify stable selectors or target abstractions for the feature
+- [ ] T006 [P] Create shared interactions or waiting helpers without arbitrary
+      sleeps
+- [ ] T007 Create shared questions/assertion helpers for business verifications
+- [ ] T008 Configure Serenity reporting expectations and required evidence
+- [ ] T009 Setup deterministic test data and environment configuration management
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -79,21 +85,28 @@ Examples of foundational tasks (adjust based on your project):
 
 **Independent Test**: [How to verify this story works on its own]
 
-### Tests for User Story 1 (OPTIONAL - only if tests requested) ⚠️
+### Tests for User Story 1 ⚠️
 
-> **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
+> **NOTE: Write the Gherkin FIRST, ensure it expresses a business journey, and
+> capture at least one positive or negative flow required by the specification**
 
-- [ ] T010 [P] [US1] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T011 [P] [US1] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T010 [US1] Create or update the business-readable feature file in
+      `src/test/resources/features/[name].feature`
+- [ ] T011 [US1] Define explicit acceptance assertions for the journey,
+      including expected negative or positive outcomes
 
 ### Implementation for User Story 1
 
-- [ ] T012 [P] [US1] Create [Entity1] model in src/models/[entity1].py
-- [ ] T013 [P] [US1] Create [Entity2] model in src/models/[entity2].py
-- [ ] T014 [US1] Implement [Service] in src/services/[service].py (depends on T012, T013)
-- [ ] T015 [US1] Implement [endpoint/feature] in src/[location]/[file].py
-- [ ] T016 [US1] Add validation and error handling
-- [ ] T017 [US1] Add logging for user story 1 operations
+- [ ] T012 [P] [US1] Model or extend Screenplay targets in
+      `src/test/java/.../userinterfaces/`
+- [ ] T013 [P] [US1] Implement reusable interactions or questions in
+      `src/test/java/.../interactions/` or `src/test/java/.../questions/`
+- [ ] T014 [US1] Implement a single-responsibility task in
+      `src/test/java/.../tasks/`
+- [ ] T015 [US1] Map Gherkin to Screenplay in
+      `src/test/java/.../stepdefinitions/`
+- [ ] T016 [US1] Externalize required environment values and test data inputs
+- [ ] T017 [US1] Validate Serenity report readability and captured evidence
 
 **Checkpoint**: At this point, User Story 1 should be fully functional and testable independently
 
@@ -105,17 +118,23 @@ Examples of foundational tasks (adjust based on your project):
 
 **Independent Test**: [How to verify this story works on its own]
 
-### Tests for User Story 2 (OPTIONAL - only if tests requested) ⚠️
+### Tests for User Story 2 ⚠️
 
-- [ ] T018 [P] [US2] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T019 [P] [US2] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T018 [US2] Create or update the business-readable feature file in
+      `src/test/resources/features/[name].feature`
+- [ ] T019 [US2] Define explicit acceptance assertions for the journey,
+      including the complementary positive or negative flow
 
 ### Implementation for User Story 2
 
-- [ ] T020 [P] [US2] Create [Entity] model in src/models/[entity].py
-- [ ] T021 [US2] Implement [Service] in src/services/[service].py
-- [ ] T022 [US2] Implement [endpoint/feature] in src/[location]/[file].py
-- [ ] T023 [US2] Integrate with User Story 1 components (if needed)
+- [ ] T020 [P] [US2] Model or extend Screenplay targets in
+      `src/test/java/.../userinterfaces/`
+- [ ] T021 [P] [US2] Implement reusable interactions or questions in
+      `src/test/java/.../interactions/` or `src/test/java/.../questions/`
+- [ ] T022 [US2] Implement a single-responsibility task in
+      `src/test/java/.../tasks/`
+- [ ] T023 [US2] Map Gherkin to Screenplay in
+      `src/test/java/.../stepdefinitions/`
 
 **Checkpoint**: At this point, User Stories 1 AND 2 should both work independently
 
@@ -127,16 +146,20 @@ Examples of foundational tasks (adjust based on your project):
 
 **Independent Test**: [How to verify this story works on its own]
 
-### Tests for User Story 3 (OPTIONAL - only if tests requested) ⚠️
+### Tests for User Story 3 ⚠️
 
-- [ ] T024 [P] [US3] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T025 [P] [US3] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T024 [US3] Create or update the business-readable feature file in
+      `src/test/resources/features/[name].feature`
+- [ ] T025 [US3] Define explicit acceptance assertions for the journey
 
 ### Implementation for User Story 3
 
-- [ ] T026 [P] [US3] Create [Entity] model in src/models/[entity].py
-- [ ] T027 [US3] Implement [Service] in src/services/[service].py
-- [ ] T028 [US3] Implement [endpoint/feature] in src/[location]/[file].py
+- [ ] T026 [P] [US3] Model or extend Screenplay targets in
+      `src/test/java/.../userinterfaces/`
+- [ ] T027 [P] [US3] Implement reusable interactions or questions in
+      `src/test/java/.../interactions/` or `src/test/java/.../questions/`
+- [ ] T028 [US3] Implement a single-responsibility task and step mapping in
+      `src/test/java/.../tasks/` and `src/test/java/.../stepdefinitions/`
 
 **Checkpoint**: All user stories should now be independently functional
 
@@ -150,12 +173,12 @@ Examples of foundational tasks (adjust based on your project):
 
 **Purpose**: Improvements that affect multiple user stories
 
-- [ ] TXXX [P] Documentation updates in docs/
-- [ ] TXXX Code cleanup and refactoring
-- [ ] TXXX Performance optimization across all stories
-- [ ] TXXX [P] Additional unit tests (if requested) in tests/unit/
-- [ ] TXXX Security hardening
-- [ ] TXXX Run quickstart.md validation
+- [ ] TXXX [P] Review duplicated logic and extract reusable Screenplay
+      interactions or questions
+- [ ] TXXX Remove brittle selectors and confirm stable target naming
+- [ ] TXXX Re-check environment configuration and data isolation
+- [ ] TXXX Review Serenity report readability and evidence quality
+- [ ] TXXX Run the relevant Gradle automation command and inspect results
 
 ---
 
@@ -178,10 +201,10 @@ Examples of foundational tasks (adjust based on your project):
 
 ### Within Each User Story
 
-- Tests (if included) MUST be written and FAIL before implementation
-- Models before services
-- Services before endpoints
-- Core implementation before integration
+- Business-readable Gherkin MUST be written before Screenplay implementation
+- Targets and reusable interactions/questions before composite tasks
+- Tasks before step definitions that orchestrate them
+- Explicit assertions before final report review
 - Story complete before moving to next priority
 
 ### Parallel Opportunities
@@ -198,13 +221,14 @@ Examples of foundational tasks (adjust based on your project):
 ## Parallel Example: User Story 1
 
 ```bash
-# Launch all tests for User Story 1 together (if tests requested):
-Task: "Contract test for [endpoint] in tests/contract/test_[name].py"
-Task: "Integration test for [user journey] in tests/integration/test_[name].py"
+# Launch all foundational reusable components together:
+Task: "Model stable UI targets in src/test/java/.../userinterfaces/"
+Task: "Implement shared interactions in src/test/java/.../interactions/"
+Task: "Implement shared questions in src/test/java/.../questions/"
 
-# Launch all models for User Story 1 together:
-Task: "Create [Entity1] model in src/models/[entity1].py"
-Task: "Create [Entity2] model in src/models/[entity2].py"
+# Launch User Story 1 implementation after Gherkin is ready:
+Task: "Implement single-responsibility task in src/test/java/.../tasks/"
+Task: "Map Gherkin to step definitions in src/test/java/.../stepdefinitions/"
 ```
 
 ---
@@ -245,7 +269,9 @@ With multiple developers:
 - [P] tasks = different files, no dependencies
 - [Story] label maps task to specific user story for traceability
 - Each user story should be independently completable and testable
-- Verify tests fail before implementing
+- Ensure the complete task list covers at least two independent scenarios with
+  one positive and one negative flow
+- Verify new Screenplay coverage does not duplicate existing login automation
 - Commit after each task or logical group
 - Stop at any checkpoint to validate story independently
 - Avoid: vague tasks, same file conflicts, cross-story dependencies that break independence

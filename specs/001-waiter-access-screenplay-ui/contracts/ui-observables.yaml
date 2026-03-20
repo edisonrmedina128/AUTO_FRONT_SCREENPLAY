@@ -1,0 +1,127 @@
+feature: waiter-access-screenplay-ui
+system_under_test: ../FoodTech-Front2
+scenarios:
+  positive_waiter_order:
+    entry:
+      route: /login
+      auth_mode: real_login
+      session_state: fresh_browser
+    preconditions:
+      environment_profile: workshop-seeded
+      backend_required: true
+      seeded_table_status: DISPONIBLE
+      seeded_products:
+        - Gin Tonic Premium
+        - Risotto de Trufa Negra
+    route_targets:
+      post_login_route: /mesero
+    observable_inputs:
+      login_email:
+        selector:
+          type: id
+          value: email
+      login_password:
+        selector:
+          type: id
+          value: password
+      login_submit:
+        selector:
+          type: text_button
+          value: Iniciar sesión
+      table_A1:
+        selector:
+          type: data-testid
+          value: table-card-A1
+      product_gin_tonic_premium:
+        selector:
+          type: data-testid
+          value: product-card-gin-tonic-premium
+      product_risotto_trufa_negra:
+        selector:
+          type: data-testid
+          value: product-card-risotto-de-trufa-negra
+      submit_order:
+        selector:
+          type: data-testid
+          value: submit-order-btn
+    observable_assertions:
+      pre_submit:
+        - selector:
+            type: data-testid
+            value: order-active-badge
+          expectation: visible
+        - selector:
+            type: data-testid
+            value: total-items-count
+          expectation: non_zero_text
+      success_alert:
+        expectation: browser_alert_contains
+        values:
+          - Mesa: A1
+          - Tareas creadas:
+      post_submit_ui:
+        - selector:
+            type: data-testid
+            value: table-status-A1
+          expectation: text_equals
+          expected: Ocupada
+        - selector:
+            type: data-testid
+            value: order-active-badge
+          expectation: not_visible
+        - selector:
+            type: data-testid
+            value: order-summary
+          expectation: text_contains
+          expected: Selecciona productos para crear un pedido
+    waits:
+      - type: route_change
+        expected: /mesero
+      - type: visible
+        target: table-card-A1
+      - type: clickable
+        target: submit-order-btn
+      - type: alert_present
+      - type: text_change
+        target: table-status-A1
+        expected: Ocupada
+  negative_protected_redirect:
+    entry:
+      route: /mesero
+      auth_mode: unauthenticated
+      session_state: fresh_browser
+    observable_assertions:
+      redirect:
+        - type: route_equals
+          expected: /login
+        - type: login_content_visible
+          expected: FoodTech Login
+        - type: protected_content_hidden
+          forbidden:
+            - Waiter Station
+            - table-card-A1
+    waits:
+      - type: route_change
+        expected: /login
+      - type: visible_text
+        expected: FoodTech Login
+locator_policy:
+  preferred_order:
+    - data-testid
+    - stable_id
+    - durable_data_attribute
+    - route_plus_visible_business_text
+  prohibited_patterns:
+    - absolute_xpath
+    - nth-child_css
+    - visual_position_selectors
+    - arbitrary_sleep
+reporting_expectations:
+  actor_names:
+    positive: Team Member
+    negative: Visitor
+  evidence:
+    - serenity_step_narratives
+    - alert_text_capture
+    - final_table_status_assertion
+    - redirect_url_assertion

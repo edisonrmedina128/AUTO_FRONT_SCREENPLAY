@@ -1,0 +1,36 @@
+{
+  "table": {
+    "number": "A1",
+    "selectorKey": "table-card-A1",
+    "expectedInitialStatus": "Disponible",
+    "expectedFinalStatus": "Ocupada"
+  },
+  "products": [
+    {
+      "name": "Gin Tonic Premium",
+      "type": "DRINK",
+      "selectorKey": "product-card-gin-tonic-premium",
+      "quantity": 1
+    },
+    {
+      "name": "Risotto de Trufa Negra",
+      "type": "HOT_DISH",
+      "selectorKey": "product-card-risotto-de-trufa-negra",
+      "quantity": 1
+    }
+  ],
+  "orderExpectation": {
+    "alertFragments": [
+      "Mesa: A1",
+      "Tareas creadas:"
+    ],
+    "emptySummaryText": "Selecciona productos para crear un pedido",
+    "activeBadgeText": "Activa"
+  },
+  "protectedRoute": {
+    "requestedRoute": "/mesero",
+    "expectedRedirectRoute": "/login",
+    "loginHeading": "FoodTech Login",
+    "hiddenContentMarker": "Waiter Station"
+  }
+}

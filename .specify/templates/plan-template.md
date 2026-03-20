@@ -31,7 +31,18 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- Gherkin scenarios are written in business language and avoid selector, wait,
+  or WebDriver implementation details.
+- The feature defines at least two independent UI scenarios, with at least one
+  positive flow and one negative flow.
+- The proposed Screenplay coverage targets a business journey that is different
+  from the login scenarios already automated with POM plus Page Factory.
+- Selectors, test data, and synchronization strategy are documented and shown to
+  be stable across runs.
+- Environment-specific values are externalized through Serenity, Gradle, or
+  environment configuration rather than hard-coded in automation logic.
+- The design separates actor abilities, tasks, interactions, questions, and
+  explicit assertions, and it states how Serenity reports will remain readable.
 
 ## Project Structure
 
@@ -56,39 +67,23 @@ specs/[###-feature]/
 -->
 
 ```text
-# [REMOVE IF UNUSED] Option 1: Single project (DEFAULT)
+build.gradle[.kts]
+settings.gradle[.kts]
+serenity.conf or serenity.properties
+
 src/
-├── models/
-├── services/
-├── cli/
-└── lib/
-
-tests/
-├── contract/
-├── integration/
-└── unit/
-
-# [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
-backend/
-├── src/
-│   ├── models/
-│   ├── services/
-│   └── api/
-└── tests/
-
-frontend/
-├── src/
-│   ├── components/
-│   ├── pages/
-│   └── services/
-└── tests/
-
-# [REMOVE IF UNUSED] Option 3: Mobile + API (when "iOS/Android" detected)
-api/
-└── [same as backend above]
-
-ios/ or android/
-└── [platform-specific structure: feature modules, UI flows, platform tests]
+└── test/
+    ├── java/
+    │   ├── abilities/
+    │   ├── interactions/
+    │   ├── models/
+    │   ├── questions/
+    │   ├── stepdefinitions/
+    │   ├── tasks/
+    │   └── userinterfaces/
+    └── resources/
+        ├── features/
+        └── data/
 ```
 
 **Structure Decision**: [Document the selected structure and reference the real

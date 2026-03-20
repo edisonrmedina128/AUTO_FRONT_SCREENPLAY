@@ -9,6 +9,9 @@
 
 <!--
   IMPORTANT: User stories should be PRIORITIZED as user journeys ordered by importance.
+  For this project, each user story maps to Screenplay-ready UI automation coverage.
+  The specification MUST define at least TWO independent scenarios overall, with
+  at least one positive flow and one negative flow.
   Each user story/journey must be INDEPENDENTLY TESTABLE - meaning if you implement just ONE of them,
   you should still have a viable MVP (Minimum Viable Product) that delivers value.
   
@@ -18,6 +21,12 @@
   - Tested independently
   - Deployed independently
   - Demonstrated to users independently
+
+  Acceptance scenarios MUST be written as business-readable Gherkin and MUST NOT
+  mention selectors, waits, Selenium actions, or other framework mechanics.
+  New Screenplay scenarios MUST be different from the login scenarios already
+  automated with POM + Page Factory unless the spec explicitly includes a migration
+  or replacement decision.
 -->
 
 ### User Story 1 - [Brief Title] (Priority: P1)
@@ -68,8 +77,8 @@
 ### Edge Cases
 
 <!--
-  ACTION REQUIRED: The content in this section represents placeholders.
-  Fill them out with the right edge cases.
+  ACTION REQUIRED: Include edge cases related to negative flow coverage,
+  selector stability, deterministic test data, and environment configuration.
 -->
 
 - What happens when [boundary condition]?
@@ -84,11 +93,17 @@
 
 ### Functional Requirements
 
-- **FR-001**: System MUST [specific capability, e.g., "allow users to create accounts"]
-- **FR-002**: System MUST [specific capability, e.g., "validate email addresses"]  
-- **FR-003**: Users MUST be able to [key interaction, e.g., "reset their password"]
-- **FR-004**: System MUST [data requirement, e.g., "persist user preferences"]
-- **FR-005**: System MUST [behavior, e.g., "log all security events"]
+- **FR-001**: The automation feature MUST define at least two independent UI
+  scenarios in business-readable Gherkin.
+- **FR-002**: The scenario set MUST include at least one positive flow and one
+  negative flow.
+- **FR-003**: The proposed Screenplay coverage MUST target business journeys
+  that do not duplicate the login scenarios already automated with POM + Page
+  Factory, unless a migration plan is explicitly approved.
+- **FR-004**: The automation design MUST describe stable selectors,
+  environment-based configuration inputs, and deterministic test data handling.
+- **FR-005**: Each scenario MUST end with explicit business assertions and
+  produce Serenity evidence that is useful for diagnosing failures.
 
 *Example of marking unclear requirements:*
 
@@ -97,8 +112,12 @@
 
 ### Key Entities *(include if feature involves data)*
 
-- **[Entity 1]**: [What it represents, key attributes without implementation]
-- **[Entity 2]**: [What it represents, relationships to other entities]
+- **Actor**: The business role executing the journey and the abilities it needs.
+- **Task**: A single-responsibility Screenplay action that advances the journey.
+- **Interaction**: A reusable low-level UI action shared by multiple tasks.
+- **Question**: A reusable state query used by explicit assertions.
+- **Target**: A stable UI locator that identifies an element without brittle
+  coupling to presentation details.
 
 ## Success Criteria *(mandatory)*
 
@@ -109,7 +128,11 @@
 
 ### Measurable Outcomes
 
-- **SC-001**: [Measurable metric, e.g., "Users can complete account creation in under 2 minutes"]
-- **SC-002**: [Measurable metric, e.g., "System handles 1000 concurrent users without degradation"]
-- **SC-003**: [User satisfaction metric, e.g., "90% of users successfully complete primary task on first attempt"]
-- **SC-004**: [Business metric, e.g., "Reduce support tickets related to [X] by 50%"]
+- **SC-001**: Reviewers can understand each acceptance scenario without reading
+  Java implementation details.
+- **SC-002**: The feature delivers at least two independent executable scenarios,
+  including one positive and one negative flow.
+- **SC-003**: Scenario failures identify the broken business expectation through
+  explicit assertions and Serenity evidence.
+- **SC-004**: Environment changes can be handled through configuration updates
+  without code edits to the core Screenplay flow.
